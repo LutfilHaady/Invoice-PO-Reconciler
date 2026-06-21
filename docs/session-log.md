@@ -58,3 +58,43 @@
 - Task 2: `tempfile.mktemp` deprecated in paddle.py, type hints
 - Task 3: broad exception catch in llm_extractor.py, unused `import os`
 - Task 7: unused imports in test_reconciler.py
+
+## 2026-06-21 — Session 2: Tasks 8-12 + Final Review
+
+**Duration:** Full session
+**Branch:** main
+
+### What was done
+
+| Task | Commit | Status | Notes |
+|------|--------|--------|-------|
+| 8. FastAPI Endpoints | `5946fb6` | Done | 4 endpoints, 6 tests, unused tempfile import removed |
+| 9. Evaluation Script | `7c6895f` | Done | compare_discrepancies + compute_metrics, 12 tests |
+| 10. Frontend | `07560a0` | Done | Next.js 16 + shadcn/ui, full UI (upload, presets, results, OCR comparison) |
+| 11. Frontend API Wiring | — | Done | Folded into Task 10 |
+| 12. README | `da2ba24` | Done | Professional README with architecture, setup, usage |
+| Final review fixes | `e4fa77b` | Done | Severity badge mapping, README accuracy, upload error handling, minor cleanups |
+
+### Final review findings (all fixed)
+**Important (fixed in `e4fa77b`):**
+- Severity badge vocabulary mismatch (backend: cosmetic/minor/material/critical vs frontend: high/medium/low)
+- README documented wrong endpoint path and field names
+- Missing error handling for malformed uploads (PIL/JSON errors → 500 instead of 400)
+
+**Minor (fixed in `e4fa77b`):**
+- tempfile.mktemp → mkstemp in paddle.py
+- Removed unused `import os` in llm_extractor.py, narrowed exception catch
+- Removed unused imports in test_reconciler.py
+
+### Test suite status
+- 67 tests passing, 1 skipped (PaddleOCR Windows bug)
+- Frontend build succeeds
+
+### Current status
+- **All 12 tasks complete**
+- **Final review passed** after fixes
+- Project is feature-complete
+
+### Remaining manual work
+- Curate remaining 7-12 invoice/PO pairs from HuggingFace dataset
+- End-to-end testing with real backend + frontend running together
