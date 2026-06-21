@@ -29,12 +29,24 @@ async def reconcile_upload(
 ):
     if invoice.size and invoice.size > MAX_FILE_SIZE:
         raise HTTPException(400, "Invoice file exceeds 10MB limit")
+    if po.size and po.size > MAX_FILE_SIZE:
+        raise HTTPException(400, "PO file exceeds 10MB limit")
 
     invoice_bytes = await invoice.read()
-    image = Image.open(io.BytesIO(invoice_bytes)).convert("RGB")
+    try:
+        image = Image.open(io.BytesIO(invoice_bytes)).convert("RGB")
+    except Exception:
+        raise HTTPException(400, "Invalid or corrupt invoice image file")
 
     po_bytes = await po.read()
-    po_data = PurchaseOrderData(**json.loads(po_bytes))
+    try:
+        po_json = json.loads(po_bytes)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        raise HTTPException(400, "PO file is not valid JSON")
+    try:
+        po_data = PurchaseOrderData(**po_json)
+    except Exception:
+        raise HTTPException(400, "PO JSON does not match expected schema")
 
     result = reconcile(image, po_data, [])
     return result.model_dump()

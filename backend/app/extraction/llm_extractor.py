@@ -1,8 +1,8 @@
 import json
-import os
 
 import anthropic
 from dotenv import load_dotenv
+from pydantic import ValidationError
 
 from app.models.schemas import InvoiceData
 
@@ -66,7 +66,7 @@ def extract_invoice_from_text(ocr_text: str, max_retries: int = 2) -> InvoiceDat
                 ocr_source="",
                 ocr_confidence=0.0,
             )
-        except (json.JSONDecodeError, Exception) as e:
+        except (json.JSONDecodeError, ValidationError) as e:
             last_error = e
             continue
     raise ValueError(f"Failed to extract invoice after {max_retries} attempts: {last_error}")

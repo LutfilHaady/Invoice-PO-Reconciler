@@ -1,11 +1,10 @@
-import json
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 from PIL import Image
 
 import pytest
 from app.models.schemas import (
     LineItem, InvoiceData, PurchaseOrderData, Discrepancy,
-    OcrComparison, ReconciliationResult,
+    ReconciliationResult,
 )
 from app.ocr import OcrResult, DualOcrResult
 from app.matching.exact import MatchedPair, MatchResult

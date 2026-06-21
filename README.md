@@ -119,9 +119,9 @@ curl http://localhost:8000/api/health
 
 **Reconcile via Upload:**
 ```bash
-curl -X POST http://localhost:8000/api/reconcile/upload \
-  -F "invoice_image=@invoice.png" \
-  -F "po_file=@purchase_order.json"
+curl -X POST http://localhost:8000/api/reconcile \
+  -F "invoice=@invoice.png" \
+  -F "po=@purchase_order.json"
 ```
 
 **Get Available Presets:**
@@ -133,7 +133,7 @@ curl http://localhost:8000/api/presets
 ```bash
 curl -X POST http://localhost:8000/api/reconcile/preset \
   -H "Content-Type: application/json" \
-  -d '{"preset_id": "sample-001"}'
+  -d '{"preset_id": "pair_001"}'
 ```
 
 ## Evaluation

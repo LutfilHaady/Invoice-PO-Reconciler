@@ -59,7 +59,8 @@ def run_paddleocr(image: Image.Image) -> OcrResult:
     except (TypeError, AttributeError):
         # v3.7+ uses .predict() instead of .ocr()
         try:
-            tmp_path = tempfile.mktemp(suffix=".png")
+            fd, tmp_path = tempfile.mkstemp(suffix=".png")
+            os.close(fd)
             image.save(tmp_path)
             try:
                 raw = list(engine.predict(tmp_path))
